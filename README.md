@@ -10,6 +10,8 @@ the method is explained step by step.
 | `annotator_agreement.py` | Compares two annotators' YOLO label folders: matched boxes, boxes only one person drew, mean IoU. | [How to Measure Inter-Annotator Agreement for Bounding Boxes](https://aivisioninsights.com/how-to-measure-inter-annotator-agreement-for-bounding-boxes/) |
 | `one_euro_filter.py` | Smooths one keypoint coordinate over time with a One Euro filter and prints a jitter score before and after. | [Reduce Keypoint Jitter in Video Pose Estimation](https://aivisioninsights.com/reduce-keypoint-jitter-video-pose-estimation/) |
 | `review_auto_labels.py` | Flags YOLO label files that are empty, crowded, have tiny boxes or duplicate boxes, so you know which to review first. | [How to Review Auto Labels Without Confidence Scores](https://aivisioninsights.com/how-to-review-auto-labels-without-confidence-scores/) |
+| `subtask_span_check.py` | Scores predicted subtask time spans against human spans with temporal IoU, and prints the margin of error for an audit sample size. | [How to Check lerobot-annotate Subtask Labels Before Training](https://aivisioninsights.com/check-lerobot-annotate-subtask-labels/) |
+| `depth_to_meters.py` | Fits scale and shift from a few measured distances and converts a relative depth map (e.g. Depth Anything V2 raw output) to meters. | [Convert Depth Anything V2 Output to Meters: A Practical Fit](https://aivisioninsights.com/convert-depth-anything-v2-output-to-meters/) |
 
 ## Install
 
@@ -34,15 +36,22 @@ python one_euro_filter.py --input x_values.csv --fps 30 --min-cutoff 1.0 --beta 
 
 # 4. Flag odd YOLO label files from an auto-labeler
 python review_auto_labels.py labels_dir
+
+# 5. Score subtask time spans (JSON with gold/pred spans per episode)
+python subtask_span_check.py spans.json --thr 0.75
+python subtask_span_check.py --margin-n 50 --margin-p 0.6
+
+# 6. Convert a raw relative depth map (.npy) to meters from measured points
+python depth_to_meters.py raw_depth.npy out_meters.npy --point 120 340 2.1 --point 400 90 4.8
 ```
 
 ## What is tested
 
 The helper logic (box conversion, IoU, matching, suspect detection, folder
-comparison, One Euro filtering, label-file flag rules) has unit tests on
+comparison, One Euro filtering, label-file flag rules, temporal IoU and margin of error, depth scale/shift fitting) has unit tests on
 synthetic data: `python -m pytest`. The One Euro tests check that noise on a
 still signal drops and that a higher `beta` follows a jump sooner; they do not
-use real pose-model output.
+use real pose-model output. The depth tests use synthetic inverse-depth maps, not real Depth Anything output, and the subtask tests use the guide's simulated spans, not real lerobot-annotate output.
 The model inference step in `find_missing_labels.py` calls `ultralytics` and is
 not covered by the tests, so run it on a small folder first.
 

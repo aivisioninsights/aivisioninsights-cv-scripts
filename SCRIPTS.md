@@ -11,6 +11,8 @@ with the reason).
 | how-to-measure-inter-annotator-agreement-for-bounding-boxes | annotator_agreement.py | 2026-12-24 | tested |
 | reduce-keypoint-jitter-video-pose-estimation | one_euro_filter.py | 2026-12-27 | tested (synthetic signals only) |
 | how-to-review-auto-labels-without-confidence-scores | review_auto_labels.py | 2026-12-27 | tested |
+| check-lerobot-annotate-subtask-labels | subtask_span_check.py | 2026-12-28 | tested (synthetic spans; the post's code raised ZeroDivisionError on empty gold, fixed here) |
+| convert-depth-anything-v2-output-to-meters | depth_to_meters.py | 2026-12-28 | tested (synthetic maps only; no real model output) |
 
 ## Needs owner test
 
@@ -21,8 +23,8 @@ with the reason).
 ## Evaluated, not yet turned into scripts
 
 Posts with a Python block that look suitable (standard library or numpy only).
-Not yet processed (limit of 2 scripts per run): convert-depth-anything-v2-output-to-meters,
-fix-ocr-reading-order-multi-column-pdfs, check-lerobot-annotate-subtask-labels,
+Not yet processed (limit of 2 scripts per run):
+fix-ocr-reading-order-multi-column-pdfs,
 annotation-vendor-shuts-down (YOLO export check), anomaly-detection-false-alarms-from-lighting-changes.
 
 Needs owner test (heavy libraries, no pure logic worth pushing): dinov3-linear-probe-vs-fine-tuning-small-dataset
