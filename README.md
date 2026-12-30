@@ -12,6 +12,8 @@ the method is explained step by step.
 | `review_auto_labels.py` | Flags YOLO label files that are empty, crowded, have tiny boxes or duplicate boxes, so you know which to review first. | [How to Review Auto Labels Without Confidence Scores](https://aivisioninsights.com/how-to-review-auto-labels-without-confidence-scores/) |
 | `subtask_span_check.py` | Scores predicted subtask time spans against human spans with temporal IoU, and prints the margin of error for an audit sample size. | [How to Check lerobot-annotate Subtask Labels Before Training](https://aivisioninsights.com/check-lerobot-annotate-subtask-labels/) |
 | `depth_to_meters.py` | Fits scale and shift from a few measured distances and converts a relative depth map (e.g. Depth Anything V2 raw output) to meters. | [Convert Depth Anything V2 Output to Meters: A Practical Fit](https://aivisioninsights.com/convert-depth-anything-v2-output-to-meters/) |
+| `reading_order_score.py` | Scores OCR reading order with a normalized edit distance and orders text boxes with a recursive XY-cut so columns are read one after the other. | [Fix OCR Reading Order on Multi-Column PDFs: A Practical Guide](https://aivisioninsights.com/fix-ocr-reading-order-multi-column-pdfs/) |
+| `check_yolo_export.py` | Checks a YOLO export folder: images without labels, labels without images, empty files, bad class ids, boxes outside 0-1, malformed rows, boxes per class. | [Annotation Vendor Shuts Down? A 7-Day Data Rescue Plan](https://aivisioninsights.com/annotation-vendor-shuts-down/) |
 
 ## Install
 
@@ -43,6 +45,12 @@ python subtask_span_check.py --margin-n 50 --margin-p 0.6
 
 # 6. Convert a raw relative depth map (.npy) to meters from measured points
 python depth_to_meters.py raw_depth.npy out_meters.npy --point 120 340 2.1 --point 400 90 4.8
+
+# 7. Score OCR reading order on a synthetic two-column page, or your own boxes JSON
+python reading_order_score.py --demo
+
+# 8. Check a YOLO export (images/ + labels/) with 5 classes
+python check_yolo_export.py path/to/export 5
 ```
 
 ## What is tested
@@ -52,6 +60,7 @@ comparison, One Euro filtering, label-file flag rules, temporal IoU and margin o
 synthetic data: `python -m pytest`. The One Euro tests check that noise on a
 still signal drops and that a higher `beta` follows a jump sooner; they do not
 use real pose-model output. The depth tests use synthetic inverse-depth maps, not real Depth Anything output, and the subtask tests use the guide's simulated spans, not real lerobot-annotate output.
+The reading-order tests use a synthetic two-column page (plain top-edge sort scores 0.5, XY-cut 0.0), not real OCR output. The export-check tests use small synthetic folders with planted problems. The PaddleOCR-VL code in the OCR guide is not part of this repo and is untested here.
 The model inference step in `find_missing_labels.py` calls `ultralytics` and is
 not covered by the tests, so run it on a small folder first.
 

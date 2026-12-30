@@ -13,6 +13,8 @@ with the reason).
 | how-to-review-auto-labels-without-confidence-scores | review_auto_labels.py | 2026-12-27 | tested |
 | check-lerobot-annotate-subtask-labels | subtask_span_check.py | 2026-12-28 | tested (synthetic spans; the post's code raised ZeroDivisionError on empty gold, fixed here) |
 | convert-depth-anything-v2-output-to-meters | depth_to_meters.py | 2026-12-28 | tested (synthetic maps only; no real model output) |
+| fix-ocr-reading-order-multi-column-pdfs | reading_order_score.py | 2026-12-30 | tested (synthetic boxes; the post's PaddleOCR-VL snippet needs `paddleocr` and is not included) |
+| annotation-vendor-shuts-down | check_yolo_export.py | 2026-12-30 | tested (synthetic folders; post code crashed on malformed rows, fixed here) |
 
 ## Needs owner test
 
@@ -24,9 +26,12 @@ with the reason).
 
 Posts with a Python block that look suitable (standard library or numpy only).
 Not yet processed (limit of 2 scripts per run):
-fix-ocr-reading-order-multi-column-pdfs,
-annotation-vendor-shuts-down (YOLO export check), anomaly-detection-false-alarms-from-lighting-changes.
+remove-speckle-from-sam-3-auto-labeled-masks (needs scikit-image, not yet checked for import here).
 
 Needs owner test (heavy libraries, no pure logic worth pushing): dinov3-linear-probe-vs-fine-tuning-small-dataset
 (torch, transformers; post says not run by us), grounding-dino-false-positives-on-empty-images (transformers),
 yolo-object-tracking (ultralytics, cv2).
+
+Rejected: anomaly-detection-false-alarms-from-lighting-changes (code blocks only 5-9 lines, below the 10-line bar), cvat-iou-threshold-by-object-size (no code block), yolo-obb-map-dropped-after-upgrade (6-line block).
+
+Note 2026-12-30: guide URLs were confirmed published through the WordPress read API (status publish, same link); a direct page fetch was not possible in that run.
