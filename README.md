@@ -14,6 +14,8 @@ the method is explained step by step.
 | `depth_to_meters.py` | Fits scale and shift from a few measured distances and converts a relative depth map (e.g. Depth Anything V2 raw output) to meters. | [Convert Depth Anything V2 Output to Meters: A Practical Fit](https://aivisioninsights.com/convert-depth-anything-v2-output-to-meters/) |
 | `reading_order_score.py` | Scores OCR reading order with a normalized edit distance and orders text boxes with a recursive XY-cut so columns are read one after the other. | [Fix OCR Reading Order on Multi-Column PDFs: A Practical Guide](https://aivisioninsights.com/fix-ocr-reading-order-multi-column-pdfs/) |
 | `check_yolo_export.py` | Checks a YOLO export folder: images without labels, labels without images, empty files, bad class ids, boxes outside 0-1, malformed rows, boxes per class. | [Annotation Vendor Shuts Down? A 7-Day Data Rescue Plan](https://aivisioninsights.com/annotation-vendor-shuts-down/) |
+| `remove_mask_speckle.py` | Removes small foreground islands and fills small interior holes in a binary mask (.npy), and prints how many islands were removed. | [Remove Speckle From SAM 3 Auto-Labeled Masks: A 5-Step Fix](https://aivisioninsights.com/remove-speckle-from-sam-3-auto-labeled-masks/) |
+| `annotation_quality_demo.py` | Worked example on synthetic data: box IoU (small vs large boxes), raw agreement, Cohen's kappa and precision/recall against gold labels. | [Data Annotation Quality Checklist for Computer Vision](https://aivisioninsights.com/data-annotation-quality-checklist/) |
 
 ## Install
 
@@ -21,7 +23,7 @@ the method is explained step by step.
 pip install -r requirements.txt
 ```
 
-`ultralytics` is only needed for `find_missing_labels.py`.
+`ultralytics` is only needed for `find_missing_labels.py`; `scikit-image` only for `remove_mask_speckle.py`.
 
 ## Usage
 
@@ -51,6 +53,12 @@ python reading_order_score.py --demo
 
 # 8. Check a YOLO export (images/ + labels/) with 5 classes
 python check_yolo_export.py path/to/export 5
+
+# 9. Remove speckle from a binary mask saved as .npy
+python remove_mask_speckle.py mask.npy cleaned.npy --min-area 100
+
+# 10. Reproduce the guide's synthetic IoU and kappa example
+python annotation_quality_demo.py --seed 42
 ```
 
 ## What is tested
@@ -61,6 +69,7 @@ synthetic data: `python -m pytest`. The One Euro tests check that noise on a
 still signal drops and that a higher `beta` follows a jump sooner; they do not
 use real pose-model output. The depth tests use synthetic inverse-depth maps, not real Depth Anything output, and the subtask tests use the guide's simulated spans, not real lerobot-annotate output.
 The reading-order tests use a synthetic two-column page (plain top-edge sort scores 0.5, XY-cut 0.0), not real OCR output. The export-check tests use small synthetic folders with planted problems. The PaddleOCR-VL code in the OCR guide is not part of this repo and is untested here.
+The speckle tests use small synthetic masks (islands, holes, border notch, connectivity, idempotence), not real SAM 3 output, and the post's "1,188 to 87 pieces" figure is not reproduced here. The quality-demo tests check IoU/kappa/precision-recall edge cases and that seed 42 prints the same numbers as the guide; the data is synthetic, not a benchmark.
 The model inference step in `find_missing_labels.py` calls `ultralytics` and is
 not covered by the tests, so run it on a small folder first.
 

@@ -15,6 +15,8 @@ with the reason).
 | convert-depth-anything-v2-output-to-meters | depth_to_meters.py | 2026-12-28 | tested (synthetic maps only; no real model output) |
 | fix-ocr-reading-order-multi-column-pdfs | reading_order_score.py | 2026-12-30 | tested (synthetic boxes; the post's PaddleOCR-VL snippet needs `paddleocr` and is not included) |
 | annotation-vendor-shuts-down | check_yolo_export.py | 2026-12-30 | tested (synthetic folders; post code crashed on malformed rows, fixed here) |
+| remove-speckle-from-sam-3-auto-labeled-masks | remove_mask_speckle.py | 2026-12-31 | tested (synthetic masks only, not real SAM 3 output; needs `scikit-image`; added a 2D-input check) |
+| data-annotation-quality-checklist | annotation_quality_demo.py | 2026-12-31 | tested (synthetic data; output identical to the post's code at seed 42; kappa written in numpy and cross-checked against scikit-learn in tests) |
 
 ## Needs owner test
 
@@ -26,12 +28,14 @@ with the reason).
 
 Posts with a Python block that look suitable (standard library or numpy only).
 Not yet processed (limit of 2 scripts per run):
-remove-speckle-from-sam-3-auto-labeled-masks (needs scikit-image, not yet checked for import here).
+(none pending)
 
 Needs owner test (heavy libraries, no pure logic worth pushing): dinov3-linear-probe-vs-fine-tuning-small-dataset
 (torch, transformers; post says not run by us), grounding-dino-false-positives-on-empty-images (transformers),
 yolo-object-tracking (ultralytics, cv2).
 
 Rejected: anomaly-detection-false-alarms-from-lighting-changes (code blocks only 5-9 lines, below the 10-line bar), cvat-iou-threshold-by-object-size (no code block), yolo-obb-map-dropped-after-upgrade (6-line block).
+
+Note 2026-12-31: direct page fetch was again not possible (permission unanswered); guide status checked via the WordPress read API (status publish, same link).
 
 Note 2026-12-30: guide URLs were confirmed published through the WordPress read API (status publish, same link); a direct page fetch was not possible in that run.

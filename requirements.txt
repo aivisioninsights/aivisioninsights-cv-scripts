@@ -2,3 +2,4 @@ numpy
 scipy
 ultralytics
 pytest
+scikit-image
