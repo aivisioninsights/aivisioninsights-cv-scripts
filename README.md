@@ -16,6 +16,7 @@ the method is explained step by step.
 | `check_yolo_export.py` | Checks a YOLO export folder: images without labels, labels without images, empty files, bad class ids, boxes outside 0-1, malformed rows, boxes per class. | [Annotation Vendor Shuts Down? A 7-Day Data Rescue Plan](https://aivisioninsights.com/annotation-vendor-shuts-down/) |
 | `remove_mask_speckle.py` | Removes small foreground islands and fills small interior holes in a binary mask (.npy), and prints how many islands were removed. | [Remove Speckle From SAM 3 Auto-Labeled Masks: A 5-Step Fix](https://aivisioninsights.com/remove-speckle-from-sam-3-auto-labeled-masks/) |
 | `annotation_quality_demo.py` | Worked example on synthetic data: box IoU (small vs large boxes), raw agreement, Cohen's kappa and precision/recall against gold labels. | [Data Annotation Quality Checklist for Computer Vision](https://aivisioninsights.com/data-annotation-quality-checklist/) |
+| `coco_preflight_check.py` | Pre-flight check of a COCO instances JSON before YOLO conversion: category id start and gaps, crowd boxes, zero-size boxes, missing bbox, images without annotations, file-name collisions. | [COCO to YOLO Annotation Conversion: Fix Class IDs and Box Format](https://aivisioninsights.com/coco-to-yolo-annotation-conversion/) |
 
 ## Install
 
