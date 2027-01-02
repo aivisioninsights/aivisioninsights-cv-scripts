@@ -17,6 +17,8 @@ the method is explained step by step.
 | `remove_mask_speckle.py` | Removes small foreground islands and fills small interior holes in a binary mask (.npy), and prints how many islands were removed. | [Remove Speckle From SAM 3 Auto-Labeled Masks: A 5-Step Fix](https://aivisioninsights.com/remove-speckle-from-sam-3-auto-labeled-masks/) |
 | `annotation_quality_demo.py` | Worked example on synthetic data: box IoU (small vs large boxes), raw agreement, Cohen's kappa and precision/recall against gold labels. | [Data Annotation Quality Checklist for Computer Vision](https://aivisioninsights.com/data-annotation-quality-checklist/) |
 | `coco_preflight_check.py` | Pre-flight check of a COCO instances JSON before YOLO conversion: category id start and gaps, crowd boxes, zero-size boxes, missing bbox, images without annotations, file-name collisions. | [COCO to YOLO Annotation Conversion: Fix Class IDs and Box Format](https://aivisioninsights.com/coco-to-yolo-annotation-conversion/) |
+| `group_split.py` | Splits an image folder into train/val/test so every group (clip or camera-day, taken from the file name) stays whole in one split, then checks that no group key appears in two splits. | [Train Val Test Split for Object Detection Without Leakage](https://aivisioninsights.com/train-val-test-split-for-object-detection/) |
+| `check_coco_keypoints.py` | Checks a COCO keypoints JSON: list length 3*K, num_keypoints, allowed visibility values, coordinates on v=0 points; prints all problems. | [Keypoint Annotation: Skeleton, Visibility and Cost](https://aivisioninsights.com/keypoint-annotation/) |
 
 ## Install
 
@@ -60,6 +62,12 @@ python remove_mask_speckle.py mask.npy cleaned.npy --min-area 100
 
 # 10. Reproduce the guide's synthetic IoU and kappa example
 python annotation_quality_demo.py --seed 42
+
+# 11. Group-aware train/val/test split (groups from file names like cam2_2026-05-01_000124.jpg)
+python group_split.py images/ --ratios 0.70 0.15 0.15 --seed 0 --write-lists splits_out/
+
+# 12. Check a COCO keypoints JSON (17-point skeleton)
+python check_coco_keypoints.py annotations.json --k 17
 ```
 
 ## What is tested
@@ -71,7 +79,7 @@ still signal drops and that a higher `beta` follows a jump sooner; they do not
 use real pose-model output. The depth tests use synthetic inverse-depth maps, not real Depth Anything output, and the subtask tests use the guide's simulated spans, not real lerobot-annotate output.
 The reading-order tests use a synthetic two-column page (plain top-edge sort scores 0.5, XY-cut 0.0), not real OCR output. The export-check tests use small synthetic folders with planted problems. The PaddleOCR-VL code in the OCR guide is not part of this repo and is untested here.
 The speckle tests use small synthetic masks (islands, holes, border notch, connectivity, idempotence), not real SAM 3 output, and the post's "1,188 to 87 pieces" figure is not reproduced here. The quality-demo tests check IoU/kappa/precision-recall edge cases and that seed 42 prints the same numbers as the guide; the data is synthetic, not a benchmark.
-The model inference step in `find_missing_labels.py` calls `ultralytics` and is
+The split tests use empty dummy .jpg files with synthetic names (no leaked keys, seed determinism, empty folder, one-group folder); they do not reproduce the guide's 1,716-file example. The keypoint-check tests use tiny synthetic annotations with planted slips. The model inference step in `find_missing_labels.py` calls `ultralytics` and is
 not covered by the tests, so run it on a small folder first.
 
 ## Notes
